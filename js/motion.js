@@ -2,13 +2,13 @@ import { $, $$, goTo, mqReduce, prefersReducedMotion } from './dom.js';
 
 /**
  * Kotwice na stronie: przewijanie + fokus na celu + wpis w historii.
- * Adres liczony z location.pathname, więc /en/ zostaje na /en/ (dawny bug: <base href="/"> przepisywał URL na PL).
+ * Adres liczony z location.pathname, więc /en/ zostaje na /en/.
  */
 export function initAnchorNavigation() {
   document.addEventListener('click', (event) => {
     const link = event.target.closest?.('a[href]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    // Linki zaczynające się od „#” uznajemy za lokalne także na /en/ (tam <base href="/"> zmienia link.href).
+    // Linki zaczynające się od „#” uznajemy za lokalne także na /en/ (tam <base href="../"> zmienia link.href).
     const raw = link.getAttribute('href');
     const url = new URL(link.href, location.href);
     if (!raw.startsWith('#') && url.pathname !== location.pathname) return;
@@ -26,12 +26,10 @@ export function initAnchorNavigation() {
   });
 }
 
-/* ---------- etap 4: animacje ---------- */
-
 const REVEAL = [
   '.section-head', '.event', '.history__outro', '.stage', '.fleet__list',
   '.management', '.result', '.tile', '.partner',
-  '.recruitment__form', '.drivers__grid > li', '.management > .person', '.vvs__steps > li', '.legend', '.roadmap > li', '.tower'
+  '.recruitment__form', '.drivers__grid > li', '.management > .person', '.vvs__steps > li', '.legend', '.roadmap > li'
 ].join(', ');
 const MAX_STAGGER = 6;
 
@@ -70,41 +68,6 @@ export function initReveals() {
     if (!mqReduce.matches) return;
     observer.disconnect();
     targets.forEach(finish);
-  });
-}
-
-const easeOutCubic = (t) => 1 - (1 - t) ** 3;
-
-/** Liczniki statystyk: od 0 do wartości, raz, gdy wejdą w ekran. Czytniki ekranu dostają od razu wartość końcową. */
-export function initCounters() {
-  if (!('IntersectionObserver' in window) || prefersReducedMotion()) return;
-  const fold = window.innerHeight;
-  const counters = $$('[data-count]').filter((el) => el.getBoundingClientRect().top > fold);
-  counters.forEach((el) => { el.textContent = '0'; });
-
-  const run = (el, delay) => {
-    const target = Number(el.dataset.count);
-    const duration = 1200;
-    let start = 0;
-    const frame = (now) => {
-      if (!start) start = now + delay;
-      const progress = Math.min(1, Math.max(0, (now - start) / duration));
-      el.textContent = String(Math.round(target * easeOutCubic(progress)));
-      if (progress < 1) requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  };
-  const observer = new IntersectionObserver((entries) => {
-    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
-      observer.unobserve(entry.target);
-      run(entry.target, counters.indexOf(entry.target) * 80);
-    });
-  }, { threshold: 0.6 });
-  counters.forEach((el) => observer.observe(el));
-  mqReduce.addEventListener('change', () => {
-    if (!mqReduce.matches) return;
-    observer.disconnect();
-    counters.forEach((el) => { el.textContent = el.dataset.count; });
   });
 }
 

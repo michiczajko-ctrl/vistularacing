@@ -54,8 +54,8 @@ const makeDriver = (id, name, number, photo, programs, role = 'Driver') => ({
 const baseDrivers = [
   { ...makeDriver('michal-czajkowski', 'Michał Czajkowski', '7', 'assets/drivers/avatar_czajkowski.jpg', [
     { id: 'hy', tier: 'pro-am', number: '7' },
-    { id: 'lmp2', tier: 'pro-am', number: 'TBA' },
-    { id: 'lmp3', tier: 'pro', number: 'TBA' }
+    { id: 'lmp2', tier: 'pro-am' },
+    { id: 'lmp3', tier: 'pro' }
   ], 'Founder & Driver'), showcaseImage: 'assets/generated/drivers/michal-czajkowski-cutout.png' },
   { ...makeDriver('krystian-ogorzelski', 'Krystian Ogorzelski', '17', 'assets/drivers/avatar_ogorzelski.jpg', [
     { id: 'hy', tier: 'pro', number: '17' },
@@ -113,9 +113,6 @@ const baseDrivers = [
   makeDriver('rdzewny', 'Rdzewny', '666', 'assets/drivers/rdzewny.jpg', [
     { id: 'gt3', tier: 'pro-am', number: '666' }
   ]),
-  makeDriver('dawid-podpirko', 'Dawid Podpirko', '80', 'assets/drivers/avatar_podpirko.jpg', [
-    { id: 'gt3', tier: 'am', number: '80' }
-  ]),
   makeDriver('mateusz-klamka', 'Mateusz Klamka', '30', 'assets/drivers/mateusz-klamka.jpg', [
     { id: 'gt3', tier: 'am', number: '30' }
   ])
@@ -142,14 +139,13 @@ const patches = {
   'kacper-slabisz': { joined: 'Q1 2026', tags: ['academy'] },
   'mateusz-kramarczyk': { nationality: PL, joined: 'Styczeń 2026', tags: ['academy'], career: [R('2026', 'P3 Interlagos 6H')] },
   'mateusz-klamka': { nationality: PL, joined: 'Q2 2026', career: [R('2026', 'P10 Imola 6H')] },
-  'michal-lodomir': { nationality: PL, joined: 'Listopad 2025', career: [R('2026', 'Zwycięstwo Sebring 12H')] },
-  'dawid-podpirko': { career: [R('2026', 'Le Mans 24H', 'LMGT3 AM, Porsche #83.')] }
+  'michal-lodomir': { nationality: PL, joined: 'Listopad 2025', career: [R('2026', 'Zwycięstwo Sebring 12H')] }
 };
 
 /** Nowi kierowcy: [id, imię i nazwisko, numer, narodowość, dołączył, opcje, osiągnięcia]. Brak zdjęcia = inicjały. */
 const newcomers = [
   ['aleksander-zgliczynski', 'Aleksander Zgliczyński', '25', PL, 'Q3 2026'],
-  ['antoni-hordziewicz', 'Antoni Hordziewicz', '54', PL, 'Q3 2026', {}, [R('2026', 'P4 Le Mans 24H', 'Hypercar.')]],
+  ['antoni-hordziewicz', 'Antoni Hordziewicz', '54', PL, 'Q3 2026', {}, [R('2026', 'P3 Portimão 4H'), R('2026', 'P4 Le Mans 24H', 'Hypercar.')]],
   ['bartek-smolak', 'Bartek „Barti” Smolak', '656', PL, 'Q3 2026', {}, [R('2026', 'P3 Portimão 4H', 'LMP2.')]],
   ['bartosz-richert', 'Bartosz „Richard” Richert', '35', PL, 'Q4 2026'],
   ['blanin-blaze', 'Blanin Blaze', '4', PL, 'Q4 2026'],
@@ -162,12 +158,11 @@ const newcomers = [
   ['jan-palupski', 'Jan Palupski', '37', PL, 'Q4 2026'],
   ['janek-feldman', 'Janek „Franek” Feldman', '95', PL, 'Q3 2026', {}, [R('2026', 'Zwycięstwo Portimão 4H', 'Split 1.'), R('2026', 'Zwycięstwo Le Mans 12H')]],
   ['jim-storey', 'Jim „Gustav” Storey', '86', 'Wielka Brytania', 'Q4 2026'],
-  ['julian-moryn', 'Julian Moryń', '88', PL, 'Q3 2026', {}, [R('2026', 'P4 Le Mans 24H')]],
+  ['julian-moryn', 'Julian Moryń', '88', PL, 'Q3 2026', {}, [R('2026', 'P3 Portimão 4H'), R('2026', 'P4 Le Mans 24H')]],
   ['juliusz-kiwalski', 'Juliusz Kiwalski', '-', null, null, {}, [R('2026', 'Zwycięstwo Le Mans 24H', 'Hypercar.')]],
   ['kajetan-jaszczak', 'Kajetan Jaszczak', '04', PL, 'Q4 2026', {}, [R('2026', 'P4 Le Mans 24H')]],
   ['kamil-kucharczyk', 'Kamil Kucharczyk', '42', PL, 'Q4 2026'],
   ['marcel-lipski', 'Marcel „stolarz” Lipski', '74', PL, 'Q3 2026', { role: 'Driver · Management VVS', tags: ['management'] }, [R('2026', 'P18 Le Mans 24H')]],
-  ['mateusz-mironczuk', 'Mateusz „Mirosław” Mirończuk', '11', PL, 'Q3/Q4 2026', {}, [R('2026', 'Zwycięstwo Le Mans 24H')]],
   ['mateusz-dziebak', 'Mateusz Dziębak', '20', PL, 'Q3 2026'],
   ['ondra-fort', 'Ondra Fort', '22', 'Czechy', 'Q4 2026', {}, [R('2026', 'P4 Le Mans 24H')]],
   ['oskar-potapiuk', 'Oskar Potapiuk', '11', PL, 'Q3 2026'],
@@ -184,7 +179,7 @@ const newcomers = [
 }));
 
 /** Zdjęcia od kierowców: assets/drivers/photo-<id>.jpg. Zastępują wcześniejsze grafiki. */
-const photos = new Set(['kacper-slabisz', 'mateusz-kramarczyk', 'przemek-fabis', 'wojciech-niemiec', 'wiktor-nejfi', 'wiktor-kocieda', 'bartek-smolak', 'kacper-cyganowski', 'bartlomiej-fijalkowski', 'piotr-kochanowicz', 'blazej-bogucki', 'piotr-koziol', 'marcel-lipski', 'wiktor-siedlecki', 'kajetan-jaszczak']);
+const photos = new Set(['antoni-hordziewicz', 'igor-kruk', 'kacper-slabisz', 'mateusz-kramarczyk', 'przemek-fabis', 'wojciech-niemiec', 'wiktor-nejfi', 'wiktor-kocieda', 'bartek-smolak', 'kacper-cyganowski', 'bartlomiej-fijalkowski', 'piotr-kochanowicz', 'blazej-bogucki', 'piotr-koziol', 'marcel-lipski', 'wiktor-siedlecki', 'kajetan-jaszczak']);
 const withPhoto = (driver) => {
   if (!photos.has(driver.id)) return driver;
   const photo = `assets/drivers/photo-${driver.id}.jpg`;
@@ -193,8 +188,6 @@ const withPhoto = (driver) => {
 
 /** Transfery i obecne zespoły: napis na karcie (opcjonalny) i tekst w profilu. */
 const transfers = {
-  'mateusz-mironczuk': { badge: 'Transfer do Aqua Flames', note: 'Transfer do Aqua Flames Simracing na sezon 2027.' },
-  'dawid-podpirko': { badge: 'Koniec kariery 2027', note: 'Dawid kończy karierę na rok 2027. Dzięki za każde okrążenie w barwach Vistuli i powodzenia we wszystkim, co przed Tobą! Zespół Vistula Racing' },
   'filip-mazgaj': { badge: 'Transfer do Vision', note: 'Filip przechodzi do Vision Performance. Dzięki za każde okrążenie w barwach Vistuli! Przed Tobą nowy rozdział: ciśnij, rozwijaj się i sięgaj po swoje. Trzymamy kciuki! Zespół Vistula Racing' },
   'piotrek-schabowski': { badge: 'Transfer do Vision', note: 'Piotrek przechodzi do Vision Performance. Dzięki za wspólną jazdę! Niech w nowych barwach każdy stint będzie lepszy od poprzedniego. Powodzenia, kibicujemy Ci! Zespół Vistula Racing' },
   'przemek-fabis': { badge: null, note: 'Transfer do Simline Rivals Racing Team na sezon 2027.' },
@@ -202,7 +195,15 @@ const transfers = {
 };
 const withTransfer = (driver) => (transfers[driver.id] ? { ...driver, transfer: transfers[driver.id] } : driver);
 
+/** Bio w profilu kierowcy. */
+const bios = {
+  'antoni-hordziewicz': 'Siema, tu Antek, #54. Ścigam się, bo to po prostu mega frajda. P3 w 4h Portimão i P4 w Le Mans 24h w Hypercarze? Siadło elegancko. Na torze pełne skupienie, poza torem totalny luz. Sponsoruje mnie ADVANCED.gg – z kodem anotjxd masz -10%, więc śmiało korzystaj. Widzimy się na torze!',
+  'igor-kruk': 'Kierowca Vistula Racing z numerem #13, w zespole od Q3 2026. Jeździ w składzie LMGT3 II i działa w Media Teamie.',
+  'przemek-fabis': 'Started simracing in december 2024, F1 24 PLR Season 1 Division 2 Champion with Red Bull Racing'
+};
+const withBio = (driver) => (bios[driver.id] ? { ...driver, bio: bios[driver.id] } : driver);
+
 export const drivers = [
   ...baseDrivers.map((driver) => ({ ...driver, ...(patches[driver.id] || {}) })),
   ...newcomers
-].map(withPhoto).map(withTransfer);
+].map(withPhoto).map(withTransfer).map(withBio);

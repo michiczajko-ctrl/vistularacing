@@ -8,7 +8,7 @@ export const localHistory = lang === 'en' ? historyEn : historyPl;
 
 const outro = () => (lang === 'en'
   ? historyOutroEn
-  : { kicker: 'Est. 2025 · Roots since 2022', title: 'Jedziemy dalej.', body: 'Historia Vistuli składa się z prób, błędów i ludzi, którzy za każdym razem decydowali się wrócić na tor. Od publicznych lobby do podium - jeden zespół, jeden długi wyścig.' });
+  : { kicker: 'Est. 2025 · Roots since 2022', title: 'Jedziemy dalej.', body: 'Zaczęło się w 2022 roku od publicznych lobby Assetto Corsy. Vistula Racing działa od 26.07.2025.' });
 
 /** Rozdziały jako przełączniki: widać jeden naraz (domyślnie najnowszy), reszta ma `hidden`. */
 export function renderHistory() {
@@ -25,7 +25,7 @@ export function renderHistory() {
     <section class="chapter" id="chapter-${chapter.id}" data-history-chapter="${chapter.id}" aria-labelledby="chapter-title-${chapter.id}" hidden>
       <header class="chapter__head"><h3 id="chapter-title-${chapter.id}">${chapter.years} - ${chapter.title}</h3><p>${chapter.lead}</p></header>
       <div class="chapter__events">${chapter.events.map((event) => `
-        <article class="event" id="archive-${event.id}">
+        <article class="event${event.milestone ? ' event--milestone' : ''}" id="archive-${event.id}">
           <div class="event__date">${event.machineDate ? `<time datetime="${event.machineDate}">${event.date}</time>` : `<span>${event.date}</span>`}</div>
           <div class="event__copy">
             <h4>${event.title}</h4>

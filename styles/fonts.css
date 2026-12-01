@@ -45,3 +45,7 @@
 
 /* Druk Wide Trial: wgraj plik assets/fonts/druk-wide-trial.woff2 (wersja Trial: tylko użytek niekomercyjny). */
 @font-face { font-family: 'Druk Wide Trial'; font-weight: 500 900; font-display: swap; src: local('Druk Wide Trial'), local('Druk Wide'), url(../assets/fonts/druk-wide-trial.woff2) format('woff2'); }
+
+/* Druk Wide Trial nie ma polskich liter: przy lokalnym Druk (html.has-druk) rysuje je Archivo 900/125%. */
+@font-face { font-family: 'Druk PL'; font-weight: 900; font-stretch: 125%; size-adjust: 108%; font-display: swap; src: url(../assets/fonts/archivo-var-latin.woff2) format('woff2'); unicode-range: U+00D3, U+00F3; }
+@font-face { font-family: 'Druk PL'; font-weight: 900; font-stretch: 125%; size-adjust: 108%; font-display: swap; src: url(../assets/fonts/archivo-var-latin-ext.woff2) format('woff2'); unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C; }

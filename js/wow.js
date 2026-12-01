@@ -1,12 +1,11 @@
 import { $ } from './dom.js';
 
 /*
- * Ruch sterowany z JS: słowa tytułu w maskach, poświata i tilt za kursorem.
- * Scroll (pasek postępu, parallax) robi CSS scroll-driven animations w styles/wow.css.
+ * Ruch sterowany z JS: słowa tytułu w maskach i stan nagłówka.
+ * Scroll (pasek postępu, parallax) robi CSS scroll-driven animations w styles/motion.css.
  */
 const media = (query) => window.matchMedia?.(query).matches ?? false;
 const reduce = () => media('(prefers-reduced-motion: reduce)');
-const finePointer = () => media('(hover: hover) and (pointer: fine)');
 
 function progressBar() {
   const header = $('.site-header');
@@ -41,42 +40,6 @@ function splitWords(el) {
   el.classList.add('js-split');
 }
 
-const GLOW = '.person, .legend, .tower, .driver';
-const TILT = '.driver';
-
-/** Jedna para nasłuchów na dokumencie: karty są renderowane dynamicznie, więc delegacja. */
-function pointerEffects() {
-  let current = null;
-  document.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const glow = event.target.closest?.(GLOW);
-    if (glow) {
-      const box = glow.getBoundingClientRect();
-      glow.style.setProperty('--mx', `${event.clientX - box.left}px`);
-      glow.style.setProperty('--my', `${event.clientY - box.top}px`);
-    }
-    const tilt = event.target.closest?.(TILT);
-    if (current && current !== tilt) { current.style.removeProperty('--rx'); current.style.removeProperty('--ry'); }
-    current = tilt || null;
-    if (tilt) {
-      const box = tilt.getBoundingClientRect();
-      tilt.style.setProperty('--ry', `${(((event.clientX - box.left) / box.width - 0.5) * 10).toFixed(2)}deg`);
-      tilt.style.setProperty('--rx', `${(((event.clientY - box.top) / box.height - 0.5) * -10).toFixed(2)}deg`);
-    }
-    const button = event.target.closest?.('.btn-primary');
-    if (button) {
-      const box = button.getBoundingClientRect();
-      button.style.setProperty('--bx', `${((event.clientX - box.left) / box.width - 0.5) * 8}px`);
-      button.style.setProperty('--by', `${((event.clientY - box.top) / box.height - 0.5) * 6}px`);
-    }
-  }, { passive: true });
-  document.addEventListener('pointerout', (event) => {
-    const gone = event.target.closest?.(`${TILT}, .btn-primary`);
-    if (!gone || gone.contains(event.relatedTarget)) return;
-    ['--rx', '--ry', '--bx', '--by'].forEach((name) => gone.style.removeProperty(name));
-  });
-}
-
 export function initWow() {
   progressBar();
   headerState();
@@ -85,7 +48,6 @@ export function initWow() {
   if (title) splitWords(title);
   // dwie klatki przerwy, żeby przejście słów tytułu wystartowało
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('is-ready')));
-  if (finePointer()) pointerEffects();
 }
 
 /** Przezroczysty nagłówek na hero, szkło po przewinięciu. */

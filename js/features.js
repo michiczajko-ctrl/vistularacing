@@ -1,4 +1,4 @@
-import { calendar, standings, crews, season } from '../data/season.js';
+import { calendar, standings, season } from '../data/season.js';
 import { $, pad } from './dom.js';
 import { escapeHtml, safeUrl, isYoutubeId } from './safe.js';
 import { t, formatDate, lang } from './i18n.js';
@@ -41,7 +41,7 @@ export function renderSeason() {
     <div class="next-round card">
       <p>${escapeHtml(t('Najbliższa runda'))}</p>
       <h3>${escapeHtml(next.event)}</h3>
-      <p>${escapeHtml([next.track, next.duration, (next.classes || []).join(' · ')].filter(Boolean).join(' · '))}</p>
+      <p>${escapeHtml([next.track === 'TBA' ? '' : next.track, next.duration, (next.classes || []).join(' · ')].filter(Boolean).join(' · '))}</p>
       <div class="countdown" role="timer" data-countdown="${roundStart(next).toISOString()}">
         <span><b data-cd-days>00</b><small>${escapeHtml(t('Dni'))}</small></span>
         <span><b data-cd-hours>00</b><small>${escapeHtml(t('Godz.'))}</small></span>
@@ -58,14 +58,11 @@ export function renderSeason() {
     ].join('');
     return `<li class="calendar__row ${round === next ? 'is-next' : ''}">
       <time datetime="${escapeHtml(round.date)}">${round.weekOf ? escapeHtml(t('Tydz. od')) + ' ' : ''}${escapeHtml(formatDate(round.date, { day: 'numeric', month: 'short' }))}</time>
-      <div><strong>${escapeHtml(round.event)}</strong><small>${escapeHtml([round.series, round.track, round.duration].filter(Boolean).join(' · '))}</small></div>
+      <div><strong>${escapeHtml(round.event)}</strong><small>${escapeHtml([round.series, round.track === 'TBA' ? '' : round.track, round.duration].filter(Boolean).join(' · '))}</small></div>
       ${round.result || done ? `<span class="calendar__status">${escapeHtml(round.result || t('Zakończona'))}</span>` : ''}
       ${links ? `<span class="calendar__links">${links}</span>` : ''}
     </li>`;
   }).join('');
-
-  const crewsBlock = crews.map((crew) => `
-    <div class="crew"><b class="crew__no">#${escapeHtml(crew.number)}</b><ul>${crew.drivers.map((d) => `<li class="${d ? '' : 'is-open'}">${escapeHtml(d || t('Wolne miejsce'))}</li>`).join('')}</ul></div>`).join('');
 
   const groups = new Map();
   standings.forEach((row) => {
@@ -87,7 +84,7 @@ export function renderSeason() {
     ${nextBlock}
     <div class="season__cols">
       ${rounds.length ? `<div><h3 class="season__title">${escapeHtml(t('Kalendarz sezonu'))} ${escapeHtml(season.year)}</h3><ol class="calendar">${rows}</ol></div>` : ''}
-      <div>${crews.length ? `<h3 class="season__title">${escapeHtml(t('Załogi'))}</h3>${crewsBlock}` : ''}${groups.size ? `<h3 class="season__title">${escapeHtml(t('Klasyfikacje'))}</h3>${standingsBlock}` : '<p class="season__loading" role="status"><span>Loading</span><i></i></p>'}</div>
+      ${groups.size ? `<div><h3 class="season__title">${escapeHtml(t('Klasyfikacje'))}</h3>${standingsBlock}</div>` : ''}
     </div>`;
 
   const timer = $('[data-countdown]', root);

@@ -10,12 +10,12 @@ export const squads = Object.freeze([
       squad('HY II', 'wiktor-siedlecki kajetan-jaszczak antoni-hordziewicz julian-moryn marcel-lipski'),
       squad('HY III', 'erik-timmermans ondra-fort wiktor-nejfi bartosz-richert ivano-cikoja'),
       squad('LMP2 I', 'michal-czajkowski bartlomiej-fijalkowski jakub-kardas piotr-koziol'),
-      squad('LMGT3 I', 'wiktor-kocieda karlo-kruhan mateusz-mironczuk przemek-fabis'),
+      squad('LMGT3 I', 'wiktor-kocieda karlo-kruhan przemek-fabis'),
       squad('LMGT3 II', 'kacper-slabisz kacper-cyganowski mateusz-kramarczyk igor-kruk'),
       squad('LMGT3 III', 'bartek-smolak jim-storey blazej-bogucki szymon-trojanowski mateusz-klamka'),
       squad('LMGT3 IV', 'oskar-potapiuk jakub-koncewicz franciszek-ostafin filip-jankowski'),
       squad('LMGT3 V', 'jan-palupski blanin-blaze kamil-kucharczyk mateusz-dziebak'),
-      squad('Rezerwy', 'turner-smith dawid-podpirko')
+      squad('Rezerwy', 'turner-smith')
     ]
   },
   {

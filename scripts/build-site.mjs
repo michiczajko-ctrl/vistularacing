@@ -53,14 +53,14 @@ const inject = (html, lang) => html.replace(new RegExp(`${BEGIN}[\\s\\S]*?${END}
 const PAIRS = [
   /* head */
   ['<html lang="pl">', '<html lang="en">'],
-  ['content="Vistula Racing - polski zespół simracingowy endurance. Inżynieria, strategia i praca zespołowa, stint po stincie."', 'content="Vistula Racing - a Polish endurance simracing team. Engineering, strategy and teamwork, stint after stint."'],
+  ['content="Vistula Racing to polski zespół simracingowy endurance, założony w lipcu 2025. W 2026 roku wygrał Le Mans 24H w Hypercarze i LMGT3."', 'content="Vistula Racing is a Polish endurance simracing team founded in July 2025. In 2026 it won the Le Mans 24H in Hypercar and LMGT3."'],
   ['<title>Vistula Racing - polski zespół simracingowy endurance</title>', '<title>Vistula Racing - Polish endurance simracing team</title>'],
   ['<link rel="canonical" href="https://vistularacingteam.web.app/">', '<link rel="canonical" href="https://vistularacingteam.web.app/en/">'],
   ['<meta property="og:locale" content="pl_PL">', '<meta property="og:locale" content="en_GB">'],
   ['<meta property="og:locale:alternate" content="en_GB">', '<meta property="og:locale:alternate" content="pl_PL">'],
   ['<meta property="og:url" content="https://vistularacingteam.web.app/">', '<meta property="og:url" content="https://vistularacingteam.web.app/en/">'],
-  ['content="Polski zespół simracingowy endurance. Cyfrowe archiwum samochodów, kierowców i wyników Vistula Racing."', 'content="Polish endurance simracing team. A digital archive of Vistula Racing cars, drivers and results."'],
-  ['content="Polski zespół simracingowy endurance. Cyfrowe archiwum samochodów, kierowców i wyników."', 'content="Polish endurance simracing team. A digital archive of cars, drivers and results."'],
+  ['content="Samochody, kierowcy i wyniki polskiego zespołu simracingowego Vistula Racing."', 'content="Cars, drivers and results of the Polish simracing team Vistula Racing."'],
+  ['content="Samochody, kierowcy i wyniki polskiego zespołu simracingowego."', 'content="Cars, drivers and results of a Polish simracing team."'],
   ['content="Samochody wyścigowe Vistula Racing na torze"', 'content="Vistula Racing race cars on track"'],
   /* nagłówek i menu */
   ['Przejdź do treści', 'Skip to content'],
@@ -80,7 +80,7 @@ const PAIRS = [
   ['aria-label="Menu mobilne"', 'aria-label="Mobile menu"'],
   ['<a href="en/" hreflang="en" lang="en">English version</a>', '<a href="./" hreflang="pl" lang="pl">Wersja polska</a>'],
   /* hero */
-  ['Dane, strategia i wspólna odpowiedzialność zamieniają tempo w wynik - stint po stincie, sezon po sezonie.', 'Data, strategy and shared responsibility turn pace into results - stint after stint, season after season.'],
+  ['Ścigamy się na długich dystansach w Le Mans Ultimate, iRacing i Assetto Corsie. Zespół działa od lipca 2025.', 'We race long distances in Le Mans Ultimate, iRacing and Assetto Corsa. The team has been running since July 2025.'],
   ['href="#fleet">Poznaj flotę</a>', 'href="#fleet">Discover the fleet</a>'],
   ['<p class="hero__eyebrow">Polski zespół simracingowy &middot; endurance</p>', '<p class="hero__eyebrow">Polish endurance simracing team</p>'],
   ['aria-label="Przewiń w dół"', 'aria-label="Scroll down"'],
@@ -88,29 +88,24 @@ const PAIRS = [
   /* tożsamość */
   /* historia */
   ['Historia zapisana<br><span class="outline">w stintach.</span>', 'A history written<br><span class="outline">in stints.</span>'],
-  ['Od publicznych lobby do mistrzostw. Wybierz rozdział i przeczytaj historię ludzi, którzy zbudowali Vistulę.', 'From public lobbies to championships. Pick a chapter and read the story of the people who built Vistula.'],
+  ['Zaczęło się w 2022 roku od publicznych lobby. Wybierz rozdział.', 'It started in 2022 in public lobbies. Pick a chapter.'],
   ['aria-label="Rozdziały historii"', 'aria-label="History chapters"'],
   /* flota */
   ['<span data-model-count>16</span> modeli.<br><span class="outline">Jedna flota.</span>', '<span data-model-count>16</span> models.<br><span class="outline">One fleet.</span>'],
-  ['Cyfrowy showroom konfiguracji Vistula Racing. Wybierz klasę i samochód, aby zobaczyć jego profil.', 'A digital showroom of Vistula Racing configurations. Pick a class and a car to see its profile.'],
+  ['Samochody w barwach Vistula Racing. Wybierz klasę i auto, żeby otworzyć jego profil.', 'Cars in Vistula Racing colours. Pick a class and a car to open its profile.'],
   ['aria-label="Filtruj flotę"', 'aria-label="Filter the fleet"'],
   ['aria-label="Samochody floty"', 'aria-label="Fleet cars"'],
   ['Włącz JavaScript, aby uruchomić interaktywny showroom floty.', 'Enable JavaScript to run the interactive fleet showroom.'],
   /* zespół */
-  ['Nasi<br>kierowcy.', 'Our<br>drivers.'],
+  ['<h2 id="team-title">Kierowcy</h2>', '<h2 id="team-title">Drivers</h2>'],
   ['aria-label="Działy technologiczne"', 'aria-label="Technology divisions"'],
-  ['VR Technologies to wewnętrzny dział oprogramowania, technologii i infrastruktury Vistula Racing. Rozwija VRS Race Control, VRT Pitwall i VRT-SITE, żeby decyzje w wyścigu i organizacja serii opierały się na danych.', 'VR Technologies is Vistula Racing’s internal software, technology and infrastructure division. It develops VRS Race Control, VRT Pitwall and VRT-SITE so that race decisions and series organisation rest on data.'],
+  ['VR Technologies to wewnętrzny dział oprogramowania, technologii i infrastruktury Vistula Racing. Rozwija VRS Race Control, VRT Pitwall i VRT-SITE.', 'VR Technologies is Vistula Racing’s internal software, technology and infrastructure division. It develops VRS Race Control, VRT Pitwall and VRT-SITE.'],
   ['aria-label="Filtruj składy"', 'aria-label="Filter squads"'],
-  ['Ludzie za kierownicą Vistuli. Otwórz profil, żeby zobaczyć rolę, numer i wyniki kierowcy.', 'The people behind the wheel at Vistula. Open a profile to see a driver’s role, number and results.'],
   /* wyniki, sezon, transmisje, galeria, partnerzy */
-  ['Wyniki tworzą<br><span class="outline">archiwum.</span>', 'Results build<br><span class="outline">the archive.</span>'],
-  ['Wynik to praca całej załogi. Najważniejsze tytuły oglądaj w gablocie zespołu.', 'A result is the work of the whole crew. See the most important titles in the team cabinet.'],
-  ['Sezon<br>runda po rundzie.', 'The season,<br>round by round.'],
-  ['Kalendarz, najbliższy start i klasyfikacje Vistula Racing w jednym miejscu.', 'The Vistula Racing calendar, next start and standings in one place.'],
-  ['Prędkość<br>w kadrze.', 'Speed<br>in frame.'],
-  ['Tor, studio i chwile poza scenariuszem. Kliknij kadr, aby wejść do pełnoekranowego archiwum.', 'Track, studio and unscripted moments. Click a frame to open the full-screen archive.'],
-  ['Wspólny<br>kierunek.', 'A shared<br>direction.'],
-  ['Partnerstwa są częścią przygotowań i historii Vistula Racing. Poznaj organizacje, które wspierają zespół.', 'Partnerships are part of Vistula Racing’s preparation and history. Meet the organisations that support the team.'],
+  ['<h2 id="achievements-title">Wyniki</h2>', '<h2 id="achievements-title">Results</h2>'],
+  ['<h2 id="season-title">Sezon 2026</h2>', '<h2 id="season-title">2026 season</h2>'],
+  ['<h2 id="gallery-title">Galeria</h2>', '<h2 id="gallery-title">Gallery</h2>'],
+  ['<h2 id="partners-title">Partnerzy</h2>', '<h2 id="partners-title">Partners</h2>'],
   ['<a class="btn btn-ghost" href="#achievements">Wyniki</a>', '<a class="btn btn-ghost" href="#achievements">Results</a>'],
   ['aria-label="Partnerzy"', 'aria-label="Partners"'],
   ['<span>Partnerzy</span>', '<span>Partners</span>'],
@@ -120,14 +115,12 @@ const PAIRS = [
   ['Vistula Vision<br>Series.', 'Vistula Vision<br>Series.'],
   ['Własna seria ligowa, tworzona z Vision Performance Racing Team. Zaczęliśmy od prologu na Fuji.', 'Our own league series, built with Vision Performance Racing Team. We started with the Fuji prologue.'],
   ['>Oglądaj na Twitchu</a>', '>Watch on Twitch</a>'],
-  ['<strong>Partnerstwo z Vision Performance</strong><p>Wspólne przygotowanie kierowców i wspólny kierunek dla nowej serii.</p>', '<strong>Partnership with Vision Performance</strong><p>Shared driver preparation and a shared direction for the new series.</p>'],
+  ['<strong>Partnerstwo z Vision Performance</strong><p>Wspólne przygotowanie kierowców przed startem serii.</p>', '<strong>Partnership with Vision Performance</strong><p>Shared driver preparation before the series started.</p>'],
   ['<time>Sezon 2026</time>', '<time>2026 season</time>'],
   ['<strong>Prolog na Fuji</strong><p>Pierwszy wyścig serii. Na starcie kierowcy Hypercar i GT3.</p>', '<strong>Fuji prologue</strong><p>The first race of the series. Hypercar and GT3 drivers on the grid.</p>'],
-  ['<strong>Pierwszy pełny sezon</strong><p>Kalendarz, klasy i zasady ogłosimy na Discordzie i na kanale serii.</p>', '<strong>First full season</strong><p>We will announce the calendar, classes and rules on Discord and on the series channel.</p>'],
-  ['Zarząd<br>zespołu.', 'Team<br>management.'],
+  ['<h2 id="management-title">Zarząd</h2>', '<h2 id="management-title">Management</h2>'],
   ['>Kierownictwo</h4>', '>Leadership</h4>'],
-  ['>Inżynieria</h4>', '>Engineering</h4>'],
-  ['Struktura, strategia i kierunek zespołu. Kierowców znajdziesz niżej.', 'Structure, strategy and direction of the team. Drivers are below.'],
+  ['>Nadzór managementu</h4>', '>Management oversight</h4>'],
   ['<span class="badge">W produkcji</span>', '<span class="badge">In production</span>'],
   ['VRS<br>Racecontrol.', 'VRS<br>Racecontrol.'],
   ['Tworzymy VRS Racecontrol, aplikację do prowadzenia wyścigów: sędziowanie, wyniki na żywo i narzędzia dla organizatorów.', 'We are building VRS Racecontrol, an app for running races: stewarding, live results and tools for organisers.'],
@@ -135,12 +128,9 @@ const PAIRS = [
   ['<strong>Wyniki na żywo</strong><span>Tablica czasów i klasyfikacje</span><em>W budowie</em>', '<strong>Live results</strong><span>Timing board and standings</span><em>In progress</em>'],
   ['<strong>Panel organizatora</strong><span>Kalendarz, składy, zgłoszenia</span><em>Planowane</em>', '<strong>Organiser panel</strong><span>Calendar, line-ups, entries</span><em>Planned</em>'],
   ['<strong>Integracja z serią</strong><span>Vistula Vision Series</span><em>Planowane</em>', '<strong>Series integration</strong><span>Vistula Vision Series</span><em>Planned</em>'],
-  ['aria-label="Podgląd: tablica wyników VRS Racecontrol (dane przykładowe)"', 'aria-label="Preview: VRS Racecontrol results board (sample data)"'],
-  ['<span>Podgląd na żywo</span>', '<span>Live preview</span>'],
-  ['<i aria-hidden="true"></i> Dane przykładowe', '<i aria-hidden="true"></i> Sample data'],
   /* FAQ */
   /* rekrutacja i stopka */
-  ['Nabór zamknięty.<br>Kolejny - TBA.', 'Recruitment closed.<br>Next intake - TBA.'],
+  ['Nabór zamknięty.', 'Recruitment closed.'],
   ['<h3>Zgłoś się do zespołu</h3>', '<h3>Apply to the team</h3>'],
   ['Wypełnij formularz - otworzymy gotowy e-mail do zespołu. Odpowiadamy po zamknięciu naboru.', 'Fill in the form - we will open a ready-made email to the team. We reply once the intake closes.'],
   ['<a href="privacy.html">Prywatność</a>', '<a href="privacy.html">Privacy</a>'],
@@ -181,9 +171,9 @@ const toEnglish = (html) => {
     process.exit(1);
   }
   warnUntranslated(out);
-  // <base href="/"> pozwala używać tych samych względnych ścieżek do zasobów, ale kotwice #x
-  // rozwiązywałyby się wtedy do polskiej strony „/”. Kotwice dostają więc jawną ścieżkę /en/.
-  return out.replace(/href="#/g, 'href="/en/#').replace('<meta name="viewport"', '<base href="/">\n  <meta name="viewport"');
+  // <base href="../"> działa i w katalogu głównym (Firebase), i pod /vistularacing/ (GitHub Pages). Kotwice #x
+  // wskazywałyby wtedy polską stronę, więc dostają jawne en/.
+  return out.replace(/href="#/g, 'href="en/#').replace('<meta name="viewport"', '<base href="../">\n  <meta name="viewport"');
 };
 
 /* ---------- cache-busting: ?v= to skrót zawartości CSS i bundla, liczony przy każdym buildzie ---------- */

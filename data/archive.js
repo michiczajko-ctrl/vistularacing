@@ -64,7 +64,7 @@ export const achievements = [
 /** Wyniki sezonu 2026 przekazane przez zespół. Nie służą do wyliczania oficjalnych statystyk. */
 export const raceResults = [
   { id: 'lm24-hy', event: 'Le Mans 24H 2026', class: 'Hypercar', result: 'P1', people: ['Piotr Kochanowicz', 'Wojciech Niemiec', 'Juliusz Kiwalski'] },
-  { id: 'lm24-gt3', event: 'Le Mans 24H 2026', class: 'LMGT3', result: 'P1', people: ['Przemek Fabiś', 'Wiktor Kocięda', 'Karlo Kruhan', 'Mateusz Mirończuk'] },
+  { id: 'lm24-gt3', event: 'Le Mans 24H 2026', class: 'LMGT3', result: 'P1', people: ['Przemek Fabiś', 'Wiktor Kocięda', 'Mateusz Mirończuk', 'Karlo Kruhan'] },
   { id: 'lm24-lmp2', event: 'Le Mans 24H 2026', class: 'LMP2', result: 'P2', people: ['Jakub Kardas', 'Michał Czajkowski'] },
   { id: 'lm24-p4', event: 'Le Mans 24H 2026', class: 'Hypercar', result: 'P4', people: ['Antoni Hordziewicz', 'Julian Moryń', 'Ondra Fort', 'Kajetan Jaszczak', 'Wiktor Siedlecki'] },
   { id: 'imola-4h-gt3', event: 'Imola 4H', class: 'LMGT3', result: 'P1', people: ['Krystian Ogorzelski', 'Wiktor Kocięda'] },
@@ -93,7 +93,7 @@ export const podiums = [
   { id: 'monza-6h-fabis-kardas', event: 'Monza 6H', place: 'P3', class: 'Hypercar', car: 'Porsche 963', people: ['Przemek Fabiś', 'Jakub Kardas'] },
   { id: 'monza-6h-feldman-zgliczynski', event: 'Monza 6H', place: 'P3', class: 'Hypercar', car: 'Porsche 963', people: ['Jan Feldman', 'Aleksander Zgliczyński'] },
   { id: 'bahrain-8h-fabis-kocieda', event: 'Bahrain 8H', place: 'P2', class: 'LMGT3', car: 'BMW M4 GT3', people: ['Przemek Fabiś', 'Wiktor Kocięda'] },
-  { id: 'bahrain-8h-feldman-mironczuk', event: 'Bahrain 8H', place: 'P3', class: 'LMGT3', car: 'Porsche 992 GT3', people: ['Jan Feldman', 'Mateusz Mirończuk'] }
+  { id: 'bahrain-8h-feldman', event: 'Bahrain 8H', place: 'P3', class: 'LMGT3', car: 'Porsche 992 GT3', people: ['Jan Feldman'] }
 ];
 
 /**
@@ -114,25 +114,29 @@ export const podiums = [
 
 /** @type {GalleryItem[]} */
 export const gallery = [
-  { id: 'hypercar-night', image: 'assets/gallery/hypercar-night.png', thumbnail: 'assets/thumbs/gallery/hypercar-night.jpg', alt: 'Hypercar Vistula Racing podczas nocnego stintu', label: 'Night stint', title: 'Hypercar #777', event: null, car: 'Hypercar #777', driver: null, year: null, description: 'Nocny stint w barwach Vistula Racing.', layout: 'hero' },
-  { id: 'gt3-pink-studio', image: 'assets/gallery/gt3-pink-studio.png', thumbnail: 'assets/thumbs/gallery/gt3-pink-studio.jpg', alt: 'Porsche GT3 Pink Dream w studio', label: 'Livery', title: 'Pink Dream', event: null, car: 'Porsche GT3', driver: null, year: null, description: 'Studyjna prezentacja malowania Pink Dream.', layout: 'portrait' },
-  { id: 'hypercar-straight', image: 'assets/gallery/hypercar-straight.png', thumbnail: 'assets/thumbs/gallery/hypercar-straight.jpg', alt: 'Hypercar Vistula Racing na prostej', label: 'Race pace', title: 'Full attack', event: null, car: 'Hypercar #777', driver: null, year: null, description: 'Pełne tempo na prostej.', layout: 'standard' },
-  { id: 'gt3-neon-studio', image: 'assets/gallery/gt3-neon-studio.png', thumbnail: 'assets/thumbs/gallery/gt3-neon-studio.jpg', alt: 'Samochód GT3 w zielonym świetle studyjnym', label: 'Studio', title: 'After dark', event: null, car: 'GT3', driver: null, year: null, description: 'Nocna sesja studyjna samochodu GT3.', layout: 'portrait' },
-  { id: 'hypercar-duel', image: 'assets/gallery/hypercar-duel.png', thumbnail: 'assets/thumbs/gallery/hypercar-duel.jpg', alt: 'Dwa Hypercary Vistula Racing jadące obok siebie', label: 'One team', title: '#776 × #777', event: null, car: '#776 i #777', driver: null, year: null, description: 'Dwie załogi. Jeden kierunek.', layout: 'wide' },
-  { id: 'gt3-porsche-77', image: 'assets/gallery/gt3-porsche-77.png', thumbnail: 'assets/thumbs/gallery/gt3-porsche-77.jpg', alt: 'Porsche GT3 numer 77 na tarkach', label: 'LMGT3', title: 'Red Dream', event: null, car: 'Porsche GT3 #77', driver: null, year: null, description: 'Red Dream w specyfikacji wyścigowej.', layout: 'standard' },
-  { id: 'bmw-sunset', image: 'assets/gallery/bmw-sunset.jpg', thumbnail: 'assets/thumbs/gallery/bmw-sunset.jpg', alt: 'BMW M4 GT3 Vistula Racing na tle zachodzącego słońca', label: 'Golden hour', title: 'BMW M4 GT3', event: null, car: 'BMW M4 GT3', driver: null, year: null, description: 'BMW M4 GT3 podczas złotej godziny.', layout: 'wide' },
-  { id: 'koenigsegg-airborne', image: 'assets/gallery/koenigsegg-airborne.jpg', thumbnail: 'assets/thumbs/gallery/koenigsegg-airborne.jpg', alt: 'Samochód wyścigowy w powietrzu nad barierą toru Nordschleife', label: 'Unscripted', title: 'No lift', event: null, car: 'Koenigsegg', driver: null, year: null, description: 'Kadr spoza scenariusza na Nordschleife.', layout: 'wide' },
-  { id: 'prototype-battle', image: 'assets/gallery/prototype-777-battle.png', thumbnail: 'assets/thumbs/gallery/prototype-777-battle.jpg', alt: 'Prototyp Vistula Racing numer 777 walczący na torze', label: 'Racecraft', title: 'Fight to the flag', event: null, car: 'Prototype #777', driver: null, year: null, description: 'Walka do końca stintu.', layout: 'wide' },
-  { id: 'prototype-pitlane', image: 'assets/gallery/prototype-777-pitlane.png', thumbnail: 'assets/thumbs/gallery/prototype-777-pitlane.jpg', alt: 'Prototyp Vistula Racing numer 777 w alei serwisowej', label: 'After the stint', title: 'Earned, not staged', event: null, car: 'Prototype #777', driver: null, year: null, description: 'Ślady wyścigu w alei serwisowej.', layout: 'wide' },
-  { id: 'gt3-ferrari-777', image: 'assets/gallery/gt3-ferrari-777.png', thumbnail: 'assets/thumbs/gallery/gt3-ferrari-777.jpg', alt: 'Ferrari GT3 numer 777 w barwach Vistula Racing', label: 'Race trim', title: 'Ferrari #777', event: null, car: 'Ferrari GT3 #777', driver: null, year: null, description: 'Ferrari GT3 w pełnym tempie.', layout: 'hero' }
+  { id: 'hypercar-night', image: 'assets/gallery/hypercar-night.png', thumbnail: 'assets/thumbs/gallery/hypercar-night.jpg', alt: 'Hypercar Vistula Racing podczas nocnego stintu', label: 'Night stint', title: 'Hypercar #777', event: null, car: 'Hypercar #777', driver: null, year: null, description: 'Nocny stint Hypercara #777.', layout: 'hero' },
+  { id: 'gt3-pink-studio', image: 'assets/gallery/gt3-pink-studio.png', thumbnail: 'assets/thumbs/gallery/gt3-pink-studio.jpg', alt: 'Porsche GT3 Pink Dream w studio', label: 'Livery', title: 'Pink Dream', event: null, car: 'Porsche GT3', driver: null, year: null, description: 'Malowanie Pink Dream w studiu.', layout: 'portrait' },
+  { id: 'hypercar-straight', image: 'assets/gallery/hypercar-straight.png', thumbnail: 'assets/thumbs/gallery/hypercar-straight.jpg', alt: 'Hypercar Vistula Racing na prostej', label: 'Race pace', title: 'Full attack', event: null, car: 'Hypercar #777', driver: null, year: null, description: 'Hypercar #777 na prostej.', layout: 'standard' },
+  { id: 'gt3-neon-studio', image: 'assets/gallery/gt3-neon-studio.png', thumbnail: 'assets/thumbs/gallery/gt3-neon-studio.jpg', alt: 'Samochód GT3 w zielonym świetle studyjnym', label: 'Studio', title: 'After dark', event: null, car: 'GT3', driver: null, year: null, description: 'GT3 w studiu przy zielonym świetle.', layout: 'portrait' },
+  { id: 'hypercar-duel', image: 'assets/gallery/hypercar-duel.png', thumbnail: 'assets/thumbs/gallery/hypercar-duel.jpg', alt: 'Dwa Hypercary Vistula Racing jadące obok siebie', label: 'One team', title: '#776 × #777', event: null, car: '#776 i #777', driver: null, year: null, description: 'Załogi #776 i #777 obok siebie na torze.', layout: 'wide' },
+  { id: 'gt3-porsche-77', image: 'assets/gallery/gt3-porsche-77.png', thumbnail: 'assets/thumbs/gallery/gt3-porsche-77.jpg', alt: 'Porsche GT3 numer 77 na tarkach', label: 'LMGT3', title: 'Red Dream', event: null, car: 'Porsche GT3 #77', driver: null, year: null, description: 'Porsche GT3 #77 w malowaniu Red Dream.', layout: 'standard' },
+  { id: 'bmw-sunset', image: 'assets/gallery/bmw-sunset.jpg', thumbnail: 'assets/thumbs/gallery/bmw-sunset.jpg', alt: 'BMW M4 GT3 Vistula Racing na tle zachodzącego słońca', label: 'Golden hour', title: 'BMW M4 GT3', event: null, car: 'BMW M4 GT3', driver: null, year: null, description: 'BMW M4 GT3 o zachodzie słońca.', layout: 'wide' },
+  { id: 'koenigsegg-airborne', image: 'assets/gallery/koenigsegg-airborne.jpg', thumbnail: 'assets/thumbs/gallery/koenigsegg-airborne.jpg', alt: 'Samochód wyścigowy w powietrzu nad barierą toru Nordschleife', label: 'Unscripted', title: 'Nordschleife', event: null, car: 'Koenigsegg', driver: null, year: null, description: 'Samochód w powietrzu nad barierą na Nordschleife.', layout: 'wide' },
+  { id: 'prototype-battle', image: 'assets/gallery/prototype-777-battle.png', thumbnail: 'assets/thumbs/gallery/prototype-777-battle.jpg', alt: 'Prototyp Vistula Racing numer 777 walczący na torze', label: 'Racecraft', title: 'Prototype #777', event: null, car: 'Prototype #777', driver: null, year: null, description: 'Prototyp #777 w walce na torze.', layout: 'wide' },
+  { id: 'prototype-pitlane', image: 'assets/gallery/prototype-777-pitlane.png', thumbnail: 'assets/thumbs/gallery/prototype-777-pitlane.jpg', alt: 'Prototyp Vistula Racing numer 777 w alei serwisowej', label: 'After the stint', title: 'Pit lane', event: null, car: 'Prototype #777', driver: null, year: null, description: 'Prototyp #777 w alei serwisowej.', layout: 'wide' },
+  { id: 'gt3-ferrari-777', image: 'assets/gallery/gt3-ferrari-777.png', thumbnail: 'assets/thumbs/gallery/gt3-ferrari-777.jpg', alt: 'Ferrari GT3 numer 777 w barwach Vistula Racing', label: 'Race trim', title: 'Ferrari #777', event: null, car: 'Ferrari GT3 #777', driver: null, year: null, description: 'Ferrari GT3 #777 na torze.', layout: 'hero' }
 ];
 
-/** @typedef {{id:string,name:string,logo:string,url:?string,internal?:boolean,storyId?:string,description?:string}} Partner */
+/** @typedef {{id:string,name:string,logo:string,url:?string,internal?:boolean,storyId?:string,description?:string,socials?:{id:string,name:string,url:string}[]}} Partner */
 /** @type {Partner[]} */
 export const partners = [
   { id: 'advanced-gg', name: 'ADVANCED.gg', logo: 'assets/partners/advanced-gg.png', url: 'https://advanced.gg', featured: true, description: 'Marka suplementów i napojów dla graczy: focus, energia, nawodnienie i sen. „Fuel Better. Push Further. Be ADVANCED."' },
-  { id: 'instant-gaming', name: 'Instant Gaming', logo: 'assets/partners/instant-gaming.png', url: 'https://www.instant-gaming.com/en/', description: 'Oficjalny drugi sponsor Vistula Racing.' },
   { id: 'simline', name: 'Simline.eu', logo: 'assets/partners/simline_logo.png', url: 'https://simline.eu/pl/strona-glowna', description: 'Wsparcie przygotowań zespołu i dostęp do RC Pro+ w Le Mans Ultimate.', storyId: 'archive-simline-partnership' },
   { id: 'vistula-technologies', name: 'Vistula Racing Technologies', logo: 'assets/brand/vr_logo.png', url: null, internal: true, storyId: 'archive-technology', description: 'Wewnętrzny dział oprogramowania, technologii i infrastruktury: VRS Race Control, VRT Pitwall i VRT-SITE.' },
-  { id: '237-league', name: '237 League', logo: 'assets/partners/237-league.png', url: 'https://237league.pl', description: 'Partner ligowy. 237 League to polska liga simracingowa dla kierowców, którzy chcą ścigać się twardo, ale czysto. Organizuje m.in. Polish Endurance Series.' }
+  { id: '237-league', name: '237 League', logo: 'assets/partners/237-league.png', url: 'https://237league.pl', description: 'Partner ligowy. 237 League to polska liga simracingowa dla kierowców, którzy chcą ścigać się twardo, ale czysto. Organizuje m.in. Polish Endurance Series.', socials: [
+    { id: 'facebook', name: 'Facebook', url: 'https://www.facebook.com/237League' },
+    { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@237League' },
+    { id: 'twitch', name: 'Twitch', url: 'https://www.twitch.tv/237league' },
+    { id: 'simgrid', name: 'SimGrid', url: 'https://www.thesimgrid.com/communities/237league' }
+  ] }
 ];

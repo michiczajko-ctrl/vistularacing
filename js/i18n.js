@@ -6,6 +6,7 @@ export const lang = document.documentElement.lang === 'en' ? 'en' : 'pl';
 export const locale = lang === 'en' ? 'en-GB' : 'pl-PL';
 
 const en = {
+  'Kierowca Vistula Racing z numerem #13, w zespole od Q3 2026. Jeździ w składzie LMGT3 II i działa w Media Teamie.': 'Vistula Racing driver #13, with the team since Q3 2026. Races in the LMGT3 II line-up and is part of the Media Team.',
   /* nawigacja i hero */
   'Zamknij menu': 'Close menu',
   'Otwórz menu': 'Open menu',
@@ -30,25 +31,23 @@ const en = {
   'Dział wewnętrzny': 'Internal division',
   'Wewnętrzny dział oprogramowania, technologii i infrastruktury: VRS Race Control, VRT Pitwall i VRT-SITE.': 'Internal software, technology and infrastructure division: VRS Race Control, VRT Pitwall and VRT-SITE.',
   'Marka suplementów i napojów dla graczy: focus, energia, nawodnienie i sen. „Fuel Better. Push Further. Be ADVANCED."': 'Gaming supplement and drink brand: focus, energy, hydration and sleep. "Fuel Better. Push Further. Be ADVANCED."',
+  'Siema, tu Antek, #54. Ścigam się, bo to po prostu mega frajda. P3 w 4h Portimão i P4 w Le Mans 24h w Hypercarze? Siadło elegancko. Na torze pełne skupienie, poza torem totalny luz. Sponsoruje mnie ADVANCED.gg – z kodem anotjxd masz -10%, więc śmiało korzystaj. Widzimy się na torze!': "Hey, Antek here, #54. I race because it's just great fun. P3 in the Portimão 4h and P4 at the Le Mans 24h in Hypercar? That went really nicely. Full focus on track, totally chill off it. I'm sponsored by ADVANCED.gg – use code anotjxd for 10% off, so go for it. See you on track!",
   'Najnowsze podia': 'Latest podiums',
   'Partner ligowy. 237 League to polska liga simracingowa dla kierowców, którzy chcą ścigać się twardo, ale czysto. Organizuje m.in. Polish Endurance Series.': 'League partner. 237 League is a Polish sim racing league for drivers who want to race hard but clean. It runs, among others, the Polish Endurance Series.',
   'Rezerwy': 'Reserves',
   'Transfer do Vision': 'Moving to Vision',
-  'Transfer do Aqua Flames': 'Moving to Aqua Flames',
   'Koniec kariery 2027': 'Career ends 2027',
-  'Transfer do Aqua Flames Simracing na sezon 2027.': 'Moving to Aqua Flames Simracing for the 2027 season.',
   'Dawid kończy karierę na rok 2027. Dzięki za każde okrążenie w barwach Vistuli i powodzenia we wszystkim, co przed Tobą! Zespół Vistula Racing': 'Dawid ends his career for 2027. Thank you for every lap in Vistula colours and good luck with everything ahead of you! Vistula Racing team',
   'Filip przechodzi do Vision Performance. Dzięki za każde okrążenie w barwach Vistuli! Przed Tobą nowy rozdział: ciśnij, rozwijaj się i sięgaj po swoje. Trzymamy kciuki! Zespół Vistula Racing': 'Filip is moving to Vision Performance. Thank you for every lap in Vistula colours! A new chapter is ahead of you: push, keep growing and go get what is yours. Fingers crossed! Vistula Racing team',
   'Piotrek przechodzi do Vision Performance. Dzięki za wspólną jazdę! Niech w nowych barwach każdy stint będzie lepszy od poprzedniego. Powodzenia, kibicujemy Ci! Zespół Vistula Racing': 'Piotrek is moving to Vision Performance. Thank you for racing with us! May every stint in your new colours be better than the last. Good luck, we are cheering for you! Vistula Racing team',
   'Transfer do Simline Rivals Racing Team na sezon 2027.': 'Moving to Simline Rivals Racing Team for the 2027 season.',
   'Kierowca Wielgo Racing.': 'Wielgo Racing driver.',
   'Oficjalny drugi sponsor Vistula Racing.': 'Official second sponsor of Vistula Racing.',
-  /* liczby */
+  /* statystyki */
   'Zwycięstwa': 'Wins',
   'Podia': 'Podiums',
   'Mistrzostwa': 'Championships',
   'Kierowcy': 'Drivers',
-  'Modele aut': 'Car models',
   'Programy': 'Programmes',
   /* historia */
   'Załoga': 'Crew',
@@ -110,15 +109,13 @@ const en = {
   'Historia współpracy': 'Partnership story',
   'Strona partnera': 'Partner website',
   'Status naboru': 'Recruitment status',
-  'Aktywny nabór: brak. Termin kolejnego naboru: TBA - ogłosimy go w kanałach zespołu.': 'No active recruitment. Next intake date: TBA - we will announce it on the team channels.',
+  'Termin następnego ogłosimy na Discordzie.': 'We will announce the next intake date on Discord.',
   'Śledź nabór na Discordzie': 'Follow recruitment on Discord',
   'Dołącz na Discord': 'Join on Discord',
   /* sezon i transmisje */
   'Najbliższa runda': 'Next round',
   'Kalendarz sezonu': 'Season calendar',
   'Klasyfikacje': 'Standings',
-  'Załogi': 'Crews',
-  'Wolne miejsce': 'Open seat',
   'Dni': 'Days',
   'Godz.': 'Hrs',
   'Min.': 'Min',

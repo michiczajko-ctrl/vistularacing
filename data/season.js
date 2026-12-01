@@ -34,8 +34,5 @@ const vistulaRounds = [];
 /** Oficjalne wydarzenia LMU (generowane: npm run calendar). Nie oznaczają udziału zespołu. */
 export const calendar = [...lmuCalendar, ...vistulaRounds];
 
-/** Załogi sezonu. Puste miejsce = null (renderowane jako „Wolne miejsce”). */
-export const crews = [{ number: '237', drivers: [null, null] }];
-
 /** @type {StandingRow[]} */
 export const standings = [];

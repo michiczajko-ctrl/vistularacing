@@ -49,14 +49,14 @@ async function run(name, file, expectLang) {
     'fleet cars': count('[data-car-id]') === 18,
     'fleet selection changes stage': Boolean(titleBefore) && titleBefore !== titleAfter,
     'no programme tabs or loader': count('[data-programme-tabs], .loader') === 0,
-    'driver cards': count('.driver') === 50 && count('[data-sim="lmu"] .driver') === 43 && count('[data-sim="iracing"] .driver') === 3 && count('[data-sim="ac"] .driver') === 4,
+    'driver cards': count('.driver') === 48 && count('[data-sim="lmu"] .driver') === 41 && count('[data-sim="iracing"] .driver') === 3 && count('[data-sim="ac"] .driver') === 4,
     'staff categories': Object.entries({ lead: 2, engineering: 1, management: 4, lmu: 2, iracing: 1, ac: 1, vvs: 4, media: 2 }).every(([key, n]) => count(`[data-staff="${key}"] .person`) === n),
-    'transfer badges': count('.driver__transfer') === 4,
-    'transfer notes': [['filip-mazgaj', 'Vision Performance'], ['piotrek-schabowski', 'Vision Performance'], ['przemek-fabis', 'Simline Rivals Racing Team'], ['krystian-ogorzelski', 'Wielgo Racing'], ['mateusz-mironczuk', 'Aqua Flames'], ['dawid-podpirko', '2027']].every(([id, text]) => { click(d.querySelector(`.driver__open[data-driver-id="${id}"]`)); return d.querySelector('.detail__transfer')?.textContent.includes(text); }),
+    'transfer badges': count('.driver__transfer') === 2,
+    'transfer notes': [['filip-mazgaj', 'Vision Performance'], ['piotrek-schabowski', 'Vision Performance'], ['przemek-fabis', 'Simline Rivals Racing Team'], ['krystian-ogorzelski', 'Wielgo Racing']].every(([id, text]) => { click(d.querySelector(`.driver__open[data-driver-id="${id}"]`)); return d.querySelector('.detail__transfer')?.textContent.includes(text); }),
     'VR Technologies tab': (() => { const tech = d.querySelector('#rc-panel-tech'); const before = tech.hidden; click(d.querySelector('#rc-tab-tech')); const ok = before && !tech.hidden && d.querySelector('#rc-panel-app').hidden && count('[data-tech-team] .person') === 2; click(d.querySelector('#rc-tab-app')); return ok && tech.hidden; })(),
     'squad filter': (() => { click(d.querySelector('[data-squad-filter="ac"]')); const ok = count('[data-sim][hidden]') === 2 && !d.querySelector('[data-sim="ac"]').hidden; click(d.querySelector('[data-squad-filter="all"]')); return ok && count('[data-sim][hidden]') === 0; })(),
     'racecontrol videos': count('.rc-videos video') === 2,
-    'stats': count('[data-stats] > .stat') === 5,
+    'headline results': count('[data-headline] li') === 3,
     'gallery tiles': count('.tile') === 11,
     'partners': count('.partner') >= 1,
     '237 League link': count('.site-footer a[href="https://237league.pl"]') === 1,
@@ -73,7 +73,7 @@ async function run(name, file, expectLang) {
     checks['EN history'] = d.body.textContent.includes('Garage beginnings');
     checks['EN fleet filter'] = d.body.textContent.includes('All');
     checks['EN base href'] = d.querySelector('base')?.getAttribute('href') === '/';
-    checks['EN anchors stay on /en/'] = [...d.querySelectorAll('[data-site-nav] a[href*="#"]')].every((a) => a.getAttribute('href').startsWith('/en/#'));
+    checks['EN anchors stay on /en/'] = [...d.querySelectorAll('[data-site-nav] a[href*="#"]')].every((a) => a.getAttribute('href').startsWith('en/#'));
   } else {
     checks['PL history'] = d.body.textContent.includes('Garażowe początki');
     checks['PL anchors are local'] = [...d.querySelectorAll('[data-site-nav] a[href*="#"]')].every((a) => a.getAttribute('href').startsWith('#'));

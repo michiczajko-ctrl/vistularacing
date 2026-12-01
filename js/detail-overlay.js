@@ -128,7 +128,7 @@ export class DetailOverlay {
     const panels = [{
       id: 'overview',
       label: t('Przegląd'),
-      content: `${driver.transfer ? `<p class="prose detail__transfer" data-transfer="${escapeHtml(driver.id)}">${escapeHtml(t(driver.transfer.note))}</p>` : ''}<dl class="facts">
+      content: `${driver.transfer ? `<p class="prose detail__transfer" data-transfer="${escapeHtml(driver.id)}">${escapeHtml(t(driver.transfer.note))}</p>` : ''}${driver.bio ? `<div class="prose"><p>${escapeHtml(t(driver.bio))}</p></div>` : ''}<dl class="facts">
         ${driver.number === '-' ? '' : this.fact(t('Numer'), `#${escapeHtml(driver.number)}`)}
         ${driver.nationality ? this.fact(t('Narodowość'), escapeHtml(driver.nationality)) : ''}
         ${this.fact(t('Rola'), escapeHtml(driver.role))}

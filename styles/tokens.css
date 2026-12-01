@@ -2,7 +2,7 @@
 :root {
   color-scheme: dark;
 
-  /* paleta bazowa = malowanie auta #777: błękit, biel, czerń, czerwona tablica numeru */
+  /* paleta bazowa = malowanie auta #777: błękit, biel, czerń */
   --ink: #04060b;
   --navy-950: #05070d;
   --navy-900: #070c1a;
@@ -11,9 +11,8 @@
   --blue: #0c2bb0;
   --blue-bright: #3da5ff;
   --blue-neon-glow: 0 0 24px rgb(61 165 255 / 0.55);
-  /* brak czerwieni: stare nazwy --red wskazują jasny błękit akcentu */
-  --red: #7fb0ff;
-  --red-deep: #a9ccff;
+  --blue-soft: #7fb0ff;
+  --blue-pale: #a9ccff;
   --sky-100: #eef1f7;
   --sky-200: #d3dcff;
   --podium-silver: #d5dbe6;
@@ -89,8 +88,8 @@
   --accent-hover: #b3d0ff;
   --on-accent: #04060b;
   --focus: var(--blue-bright);
-  --cta: var(--red);
-  --cta-hover: var(--red-deep);
+  --cta: var(--blue-soft);
+  --cta-hover: var(--blue-pale);
   --on-cta: #04060b;
 }
 
@@ -127,3 +126,6 @@
 [data-theme='paper'] { --bg: #05070d; --surface: #0a0f1c; }
 [data-theme='navy'] { --bg: var(--navy-900); --surface: var(--navy-800); }
 [data-theme='mist'] { --bg: var(--navy-800); --surface: var(--navy-900); }
+
+/* Lokalny Druk to sam BoldItalic: polskie litery z Archivo trzeba pochylić syntetycznie. */
+html.has-druk { --font-display: 'Druk PL', 'Druk Wide Trial', 'Archivo', 'Arial Black', var(--font-sans); --font-numeral: var(--font-display); --display-style: italic; font-synthesis: style; }

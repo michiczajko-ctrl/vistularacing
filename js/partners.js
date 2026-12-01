@@ -6,6 +6,14 @@ import { escapeHtml, safeUrl } from './safe.js';
 
 const external = 'target="_blank" rel="noopener noreferrer"';
 
+// 24x24, currentColor; "simgrid" is a generic starting grid, not the official logo
+const icons = {
+  facebook: 'M24 12a12 12 0 1 0-13.9 11.85v-8.38H7.08V12h3.02V9.36c0-2.98 1.78-4.63 4.5-4.63 1.3 0 2.67.23 2.67.23v2.93h-1.5c-1.48 0-1.95.92-1.95 1.86V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 24 12z',
+  youtube: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.6V8.4l6.3 3.6z',
+  twitch: 'M4.5 0 1.5 4.5v16h5.5V24h3l3.5-3.5H18l5-5V0zM21 14.5 17.5 18H12l-3 3v-3H4.5V2H21zM16 6h2v6h-2zm-5.5 0h2v6h-2z',
+  simgrid: 'M3 3h6v6H3zm12 0h6v6h-6zM9 9h6v6H9zm-6 6h6v6H3zm12 0h6v6h-6z'
+};
+
 export function renderPartners() {
   const root = $('[data-partners]');
   if (!root) return;
@@ -19,6 +27,10 @@ export function renderPartners() {
         ${partner.storyId ? `<a class="link-more" href="#${escapeHtml(partner.storyId)}">${escapeHtml(t('Historia współpracy'))}</a>` : ''}
         ${partner.url ? `<a class="link-more" href="${escapeHtml(safeUrl(partner.url))}" ${external}>${escapeHtml(t('Strona partnera'))}</a>` : ''}
       </div>
+      ${partner.socials ? `<div class="partner__socials">${partner.socials.map((social) => {
+        const label = escapeHtml(`${partner.name} - ${social.name}`);
+        return `<a href="${escapeHtml(safeUrl(social.url))}" ${external} aria-label="${label}" title="${label}"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${icons[social.id]}"/></svg></a>`;
+      }).join('')}</div>` : ''}
     </li>`).join('');
 }
 

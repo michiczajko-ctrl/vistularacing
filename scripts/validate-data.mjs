@@ -46,7 +46,7 @@ assert(site.foundedLabel.endsWith('2025'), 'Etykieta daty założenia musi końc
 assert(site.foundedLabel === '26.07.2025', 'Oficjalna data VRT musi pozostać 26.07.2025');
 assert(site.record.wins === 18 && site.record.podiums === 31 && site.record.championships === 2, 'Niespójne oficjalne statystyki');
 assert(cars.length === 18, `Oczekiwano 18 konfiguracji aut, znaleziono ${cars.length}`);
-assert(drivers.length === 49, `Oczekiwano 49 kierowców, znaleziono ${drivers.length}`);
+assert(drivers.length === 47, `Oczekiwano 47 kierowców, znaleziono ${drivers.length}`);
 assert(new Set(cars.map((car) => `${car.manufacturer}:${car.model}`)).size === 16, 'Liczba unikalnych modeli aut musi wynosić 16');
 
 const carIds = new Set(cars.map((car) => car.id));

@@ -1,5 +1,4 @@
 /* Prymitywy: układ, przyciski, linki, filtry, taby, karty, formularze, dialogi. */
-
 [data-theme] {
   background: var(--bg);
   color: var(--fg);
@@ -18,12 +17,15 @@
 }
 
 /* Pole błękitu wchodzi ukosem na sąsiednie sekcje, jak pas malowania na karoserii. */
-
 .section[data-theme='navy'] {
   z-index: 1;
   margin-block: calc(var(--cut) * -1);
   padding-block: calc(var(--section-pad) + var(--cut));
   clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+}
+
+.section {
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
 
 .anchor {
@@ -57,26 +59,17 @@
   margin-top: 1.5rem;
 }
 
-.section-head--inline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  max-width: none;
-  margin-bottom: 1.5rem;
-}
-
-.section-head--inline h3 {
+/* sekcje z listami: sam nagłówek w jednej linii, bez leada */
+.section-head--compact h2,
+.section-head.section-head--compact h2 {
   font-size: var(--fs-h3);
 }
 
-.section-head--inline p {
-  color: var(--muted);
+.vvs .section-head {
+  margin-bottom: 0;
 }
 
 /* przyciski: ścięty róg rysowany tłem (nie clip-path), żeby obrys fokusu nie był obcinany */
-
 .btn {
   --btn-bg: transparent;
   display: inline-flex;
@@ -89,6 +82,7 @@
   background: linear-gradient(-45deg, transparent var(--chamfer), var(--btn-bg) 0) border-box;
   color: var(--fg);
   font-family: var(--font-display);
+  font-style: var(--display-style, normal);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1;
@@ -108,10 +102,12 @@
 .btn-primary {
   --btn-bg: var(--cta);
   color: var(--on-cta);
+  box-shadow: var(--blue-neon-glow);
 }
 
 .btn-primary:hover {
   --btn-bg: var(--cta-hover);
+  box-shadow: 0 0 36px rgb(61 165 255 / 0.8);
 }
 
 .btn-quiet {
@@ -145,7 +141,6 @@
 }
 
 /* strzałka rysowana ramką, nie znakiem */
-
 .link-more::after {
   content: '';
   width: 0.5em;
@@ -184,7 +179,6 @@
 }
 
 /* taby */
-
 .tabs {
   display: flex;
   gap: 0.25rem;
@@ -218,21 +212,20 @@
 }
 
 /* filtry i taby-przełączniki: etykiety jak na tablicy klas */
-
 .pills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.pills button,
-.tabs.tabs--pills [role='tab'] {
+.pills button {
   min-height: var(--tap);
   padding: 0.375rem 1.125rem;
   border: 2px solid var(--line);
   background: transparent;
   color: var(--fg);
   font-family: var(--font-display);
+  font-style: var(--display-style, normal);
   font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: var(--track-label);
@@ -240,13 +233,11 @@
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
-.pills button:hover,
-.tabs.tabs--pills [role='tab']:hover {
+.pills button:hover {
   border-color: var(--fg);
 }
 
-.pills button[aria-pressed='true'],
-.tabs.tabs--pills [role='tab'][aria-selected='true'] {
+.pills button[aria-pressed='true'] {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
@@ -260,15 +251,7 @@
   opacity: 0.75;
 }
 
-.tabs--pills {
-  gap: 0.5rem;
-  border-bottom: 0;
-  flex-wrap: wrap;
-  overflow: visible;
-}
-
 /* karta */
-
 .card {
   border: 1px solid var(--hairline);
   background: var(--surface);
@@ -279,42 +262,7 @@
   background: var(--bg);
 }
 
-/* statystyki: pas liczb */
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem 1.5rem;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.stat dd {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
-  font-weight: 800;
-  line-height: 0.9;
-  font-variant-numeric: tabular-nums;
-}
-
-.stat dt {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-}
-
-@media (min-width: 48rem) {
-  .stats {
-    grid-template-columns: repeat(6, auto);
-    justify-content: space-between;
-  }
-}
-
 /* formularze */
-
 .field {
   display: grid;
   gap: 0.375rem;
@@ -348,11 +296,6 @@
   border-width: 2px;
 }
 
-.field__hint {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-}
-
 .field__error {
   color: var(--danger);
   font-size: var(--fs-sm);
@@ -360,7 +303,6 @@
 }
 
 /* dialogi */
-
 .dialog {
   padding: 0;
   border: 0;
@@ -389,11 +331,7 @@
 }
 
 .dialog__close:hover {
-  background: var(--red);
-}
-
-.empty-state {
-  color: var(--muted);
+  background: var(--blue-soft);
 }
 
 .noscript-note {
@@ -402,7 +340,6 @@
 }
 
 /* awatar z inicjałami (kierowca bez zdjęcia) */
-
 .avatar {
   display: grid;
   place-items: center;
@@ -413,6 +350,7 @@
   background: var(--blue);
   color: var(--text-light);
   font-family: var(--font-display);
+  font-style: var(--display-style, normal);
   font-weight: 800;
   font-size: 1.25em;
   letter-spacing: 0.02em;

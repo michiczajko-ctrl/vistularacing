@@ -33,10 +33,6 @@ export function renderFleet({ overlay }) {
   stage.innerHTML = `
     <div class="stage__visual" data-stage-visual></div>
     <div class="stage__copy">
-      <p class="stage__brand" data-stage-brand></p>
-      <p class="stage__meta" data-stage-meta></p>
-      <h3 data-stage-title></h3>
-      <dl class="stage__facts" data-stage-facts></dl>
       <div class="stage__actions">
         <button class="btn btn-primary" type="button" data-stage-open>${escapeHtml(t('Otwórz profil'))}</button>
         <div class="stage__nav">
@@ -44,6 +40,10 @@ export function renderFleet({ overlay }) {
           <button class="icon-btn" type="button" aria-label="${escapeHtml(t('Następny samochód'))}" data-fleet-next>${chevron('m8 4 6 6-6 6')}</button>
         </div>
       </div>
+      <p class="stage__brand" data-stage-brand></p>
+      <p class="stage__meta" data-stage-meta></p>
+      <h3 data-stage-title></h3>
+      <dl class="stage__facts" data-stage-facts></dl>
     </div>`;
 
   const current = () => state.items[state.selected];
@@ -64,7 +64,8 @@ export function renderFleet({ overlay }) {
     if (status) status.textContent = `${car.name}, ${carClassLabels[car.class]}, ${t('Numer').toLowerCase()} ${car.number}`;
     if (direction) {
       swapIn(visual, direction);
-      swapIn($('.stage__copy', stage), 0, { duration: 360 });
+      // przyciski zostają widoczne: animujemy tylko treść pod nimi
+      $$('.stage__copy > :not(.stage__actions)', stage).forEach((el) => swapIn(el, 0, { duration: 360 }));
     }
   };
 

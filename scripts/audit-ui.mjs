@@ -100,7 +100,7 @@ try {
       tiny: [...document.querySelectorAll('body *')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(el).fontSize) < 12).length
     }));
     if (layout.overflow > 1) failures.push(`${viewport.name}: poziomy overflow ${layout.overflow}px`);
-    if (layout.cars !== 18 || layout.drivers !== 50 || layout.chapters !== 3 || layout.results !== 23 || layout.tiles !== 11) failures.push(`${viewport.name}: niepełne dane ${JSON.stringify(layout)}`);
+    if (layout.cars !== 18 || layout.drivers !== 48 || layout.chapters !== 3 || layout.results !== 23 || layout.tiles !== 11) failures.push(`${viewport.name}: niepełne dane ${JSON.stringify(layout)}`);
     if (layout.tiny) failures.push(`${viewport.name}: ${layout.tiny} elementów z tekstem < 12px`);
 
     if (viewport.name === '1440') {
@@ -143,7 +143,7 @@ try {
   await axeFailures(en, 'EN 1440');
   await en.close();
 
-  // file:// działa tylko dla wersji PL (EN korzysta z <base href="/">).
+  // file:// działa tylko dla wersji PL (EN korzysta z <base href="../">).
   const file = await browser.newPage();
   watch(file, 'file://', failures);
   await file.setViewport({ width: 1440, height: 900 });
@@ -177,13 +177,11 @@ try {
   await wait(1800);
   const motionState = await motionPage.evaluate(() => ({
     left: document.querySelectorAll('.reveal:not(.is-revealed)').length,
-    invisible: [...document.querySelectorAll('main h2, .stat, .tile, .driver')].filter((el) => !el.closest('[hidden]') && getComputedStyle(el).opacity !== '1').length,
-    counters: [...document.querySelectorAll('[data-count]')].every((el) => el.textContent === el.dataset.count),
+    invisible: [...document.querySelectorAll('main h2, .headline li, .tile, .driver')].filter((el) => !el.closest('[hidden]') && getComputedStyle(el).opacity !== '1').length,
     cls: Number(window.__cls.toFixed(4))
   }));
   if (!pendingAtLoad) failures.push('animacje: żaden element nie czeka na odsłonięcie (initReveals nie działa)');
   if (motionState.left || motionState.invisible) failures.push(`animacje: po przewinięciu nadal ukryte elementy ${JSON.stringify(motionState)}`);
-  if (!motionState.counters) failures.push('animacje: liczniki nie doszły do wartości końcowej');
   if (motionState.cls > 0.1) failures.push(`animacje: CLS ${motionState.cls} > 0.1`);
   results.push({ viewport: 'animacje-1440', pendingAtLoad, lcpAtLoad: lcp, ...motionState });
   await motionPage.close();

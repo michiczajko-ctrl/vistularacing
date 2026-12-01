@@ -552,30 +552,6 @@ export const imageManifest = {
       }
     ]
   },
-  "assets/drivers/avatar_podpirko.jpg": {
-    "width": 880,
-    "height": 1024,
-    "avif": [
-      {
-        "src": "assets/optimized/drivers/avatar_podpirko-480.avif",
-        "width": 480
-      },
-      {
-        "src": "assets/optimized/drivers/avatar_podpirko-800.avif",
-        "width": 800
-      }
-    ],
-    "webp": [
-      {
-        "src": "assets/optimized/drivers/avatar_podpirko-480.webp",
-        "width": 480
-      },
-      {
-        "src": "assets/optimized/drivers/avatar_podpirko-800.webp",
-        "width": 800
-      }
-    ]
-  },
   "assets/drivers/filip-mazgaj.jpg": {
     "width": 960,
     "height": 960,
@@ -648,6 +624,30 @@ export const imageManifest = {
       }
     ]
   },
+  "assets/drivers/photo-antoni-hordziewicz.jpg": {
+    "width": 800,
+    "height": 1000,
+    "avif": [
+      {
+        "src": "assets/optimized/drivers/photo-antoni-hordziewicz-480.avif",
+        "width": 480
+      },
+      {
+        "src": "assets/optimized/drivers/photo-antoni-hordziewicz-800.avif",
+        "width": 800
+      }
+    ],
+    "webp": [
+      {
+        "src": "assets/optimized/drivers/photo-antoni-hordziewicz-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/optimized/drivers/photo-antoni-hordziewicz-800.webp",
+        "width": 800
+      }
+    ]
+  },
   "assets/drivers/photo-bartek-smolak.jpg": {
     "width": 800,
     "height": 1000,
@@ -709,6 +709,30 @@ export const imageManifest = {
       {
         "src": "assets/optimized/drivers/photo-blazej-bogucki-480.webp",
         "width": 480
+      }
+    ]
+  },
+  "assets/drivers/photo-igor-kruk.jpg": {
+    "width": 800,
+    "height": 1000,
+    "avif": [
+      {
+        "src": "assets/optimized/drivers/photo-igor-kruk-480.avif",
+        "width": 480
+      },
+      {
+        "src": "assets/optimized/drivers/photo-igor-kruk-800.avif",
+        "width": 800
+      }
+    ],
+    "webp": [
+      {
+        "src": "assets/optimized/drivers/photo-igor-kruk-480.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/optimized/drivers/photo-igor-kruk-800.webp",
+        "width": 800
       }
     ]
   },
