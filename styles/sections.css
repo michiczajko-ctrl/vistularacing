@@ -1293,7 +1293,7 @@ button.person:hover {
 .calendar__row strong {
   font-family: var(--font-display);
   font-style: var(--display-style, normal);
-  font-size: 1.375rem;
+  font-size: min(1.375rem, 5.4vw);
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
@@ -1605,7 +1605,7 @@ button.person:hover {
 }
 
 .recruitment__intro h2 {
-  font-size: var(--fs-h2);
+  font-size: min(var(--fs-h2), 8.3vw);
   line-height: var(--lh-tight);
   letter-spacing: var(--track-display);
 }
@@ -1651,6 +1651,9 @@ button.person:hover {
 }
 
 .recruitment__intro .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
   margin-top: 1.75rem;
 }
 
@@ -2523,4 +2526,12 @@ h4 {
   .outline {
     color: var(--blue-bright);
   }
+}
+
+/* 320 px: długie słowa w nagłówkach rozpychały stronę */
+@media (max-width: 22.5rem) {
+  .chapter__head h3, .event__copy h4, .season__title { overflow-wrap: anywhere; hyphens: auto; }
+  .history__chronicle, .history__chronicle .chapter, .chapter__events, .event, .event__copy { min-width: 0; }
+  .history__layout, .season__cols { grid-template-columns: minmax(0, 1fr); }
+  #racecontrol-title { font-size: 8.3vw; }
 }
